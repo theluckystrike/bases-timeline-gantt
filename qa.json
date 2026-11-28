@@ -1,0 +1,51 @@
+[
+	{
+		"feature": "timeline-month-view",
+		"caption": "Horizontal Bases Timeline & Gantt chart in Month zoom with grouped bars and Today marker.",
+		"note": "Projects/Architecture Spec.md",
+		"commands": ["bases-timeline-gantt:open-timeline-view"],
+		"wait": 900
+	},
+	{
+		"feature": "timeline-pro-dependencies",
+		"caption": "Pro mode showing dependency arrows, milestone diamond markers, overdue alerts, and bar shift controls.",
+		"note": "Projects/Architecture Spec.md",
+		"eval": "(() => { const p = app.plugins.plugins['bases-timeline-gantt']; if (p?.pro) { p.pro.opts.http = async () => ({ status: 200, json: { data: { viewer: { login: 'demo' }, user: { sponsorshipForViewerAsSponsor: { isActive: true, isOneTimePayment: false, tier: { name: '$5 a month', monthlyPriceInCents: 500 } } } } } }); app.secretStorage.setSecret('bases-timeline-gantt-github-token', 'gho_' + '0'.repeat(36)); p.pro.refreshNow().then(() => p.openTimelineView('base:Projects/Roadmap.base')); } })()",
+		"wait": 1200
+	},
+	{
+		"feature": "settings-pro",
+		"caption": "Settings tab with zoom level, YAML property mapping, Pro scheduling options, and Pro catalog value card.",
+		"note": "Projects/Architecture Spec.md",
+		"eval": "(() => { const p = app.plugins.plugins['bases-timeline-gantt']; p?.pro?.signOut(); app.setting.open(); app.setting.openTabById('bases-timeline-gantt'); })()",
+		"wait": 800,
+		"after": "app.setting.close()"
+	},
+	{
+		"feature": "what-pro",
+		"caption": "Interactive What Pro adds modal with in-memory YAML date rewrite, dependency, milestone, and export demos.",
+		"note": "Projects/Architecture Spec.md",
+		"commands": ["bases-timeline-gantt:what-pro-adds"],
+		"wait": 800,
+		"after": "document.querySelectorAll('.modal-close-button').forEach((b) => b.click())"
+	},
+	{
+		"feature": "bases-timeline-gantt",
+		"caption": "Switching between Week, Month, and Quarter zoom levels and Pro dependency view.",
+		"frames": [
+			{
+				"note": "Projects/Architecture Spec.md",
+				"commands": ["bases-timeline-gantt:open-timeline-view", "bases-timeline-gantt:zoom-week"],
+				"hold": 1200
+			},
+			{
+				"commands": ["bases-timeline-gantt:zoom-month"],
+				"hold": 1200
+			},
+			{
+				"commands": ["bases-timeline-gantt:zoom-quarter"],
+				"hold": 1200
+			}
+		]
+	}
+]

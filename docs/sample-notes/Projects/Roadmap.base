@@ -1,0 +1,13 @@
+filters:
+  and:
+    - file.inFolder("Projects")
+views:
+  - type: table
+    name: Roadmap
+    groupBy: group
+    order:
+      - file.name
+      - start
+      - end
+      - status
+      - group

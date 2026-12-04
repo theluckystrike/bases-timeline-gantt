@@ -1,6 +1,6 @@
 {
   "id": "bases-timeline-gantt",
-  "name": "Bases Timeline & Gantt",
+  "name": "Bases Timeline Gantt",
   "version": "1.0.1",
   "minAppVersion": "1.13.4",
   "description": "View Bases and note date ranges on an interactive timeline and Gantt chart.",
